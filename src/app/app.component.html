@@ -1,0 +1,84 @@
+<div class="app-container">
+  <app-login
+    *ngIf="!isLoggedIn"
+    (loginSuccess)="setLoginStatus(true, $event)"
+  ></app-login>
+
+  <div *ngIf="isLoggedIn" class="app-logged-in">
+    <header class="app-header">
+      <div class="container">
+        <div class="app-brand">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/5088/5088022.png"
+            alt="Logo"
+            class="logo"
+          />
+          <h1>SISPSICOMIL</h1>
+        </div>
+
+        <div class="user-info">
+          <span class="user-name">Bienvenido, {{ currentUser?.nombre }}</span>
+          <div class="user-role">{{ currentUser?.rol | uppercase }}</div>
+          <button class="btn btn-secondary btn-sm" (click)="logout()">
+            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-content">
+      <nav class="app-sidebar">
+        <ul class="sidebar-menu">
+          <li
+            [class.active]="currentView === 'dashboard'"
+            (click)="setCurrentView('dashboard')"
+          >
+            <i class="fas fa-home"></i> Dashboard
+          </li>
+          <li
+            [class.active]="currentView === 'cursos'"
+            (click)="setCurrentView('cursos')"
+          >
+            <i class="fas fa-book"></i> Gestión de Cursos
+          </li>
+          <li
+            [class.active]="currentView === 'evaluacion'"
+            (click)="setCurrentView('evaluacion')"
+          >
+            <i class="fas fa-clipboard-check"></i> Evaluación
+          </li>
+          <li><i class="fas fa-history"></i> Historial</li>
+          <li><i class="fas fa-chart-bar"></i> Reportes</li>
+          <li><i class="fas fa-cog"></i> Configuración</li>
+        </ul>
+      </nav>
+
+      <main class="app-main">
+        <app-dashboard
+          *ngIf="currentView === 'dashboard'"
+          [user]="currentUser"
+        ></app-dashboard>
+        <app-cursos *ngIf="currentView === 'cursos'"></app-cursos>
+        <app-evaluacion *ngIf="currentView === 'evaluacion'"></app-evaluacion>
+
+        <div
+          *ngIf="
+            currentView !== 'dashboard' &&
+            currentView !== 'cursos' &&
+            currentView !== 'evaluacion'
+          "
+          class="coming-soon"
+        >
+          <div class="coming-soon-content">
+            <i class="fas fa-tools"></i>
+            <h2>Función en Desarrollo</h2>
+            <p>
+              Esta sección está actualmente en desarrollo y estará disponible
+              pronto.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>

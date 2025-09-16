@@ -1,0 +1,128 @@
+<!-- evaluacion.component.html -->
+<div class="evaluacion-container">
+  <div class="page-header">
+    <h2>Evaluación Psicológica</h2>
+    <p>Realice evaluaciones psicológicas a candidatos militares</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Búsqueda de Paciente</h3>
+    </div>
+    <div class="card-body">
+      <div class="search-section">
+        <div class="input-group">
+          <span class="input-icon"><i class="fas fa-search"></i></span>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="searchTerm"
+            (keyup)="buscarPaciente()"
+            placeholder="Buscar por cédula o apellidos"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="pacienteSeleccionado">
+    <div class="card-header">
+      <h3>Ficha Psicológica - {{ pacienteSeleccionado.nombre }}</h3>
+      <p>
+        Cédula: {{ pacienteSeleccionado.cedula }} | Curso:
+        {{ pacienteSeleccionado.curso }}
+      </p>
+    </div>
+
+    <div class="card-body">
+      <form>
+        <div class="form-section">
+          <h4>Datos de Evaluación</h4>
+
+          <div class="form-row" *ngFor="let campo of camposFicha">
+            <div class="form-group full-width">
+              <label>{{ campo.label }}</label>
+              <textarea
+                *ngIf="campo.type === 'textarea'"
+                class="form-control"
+                rows="4"
+                [(ngModel)]="respuestas[campo.name]"
+                [name]="campo.name"
+                placeholder="Ingrese {{ campo.label.toLowerCase() }}"
+              ></textarea>
+              <input
+                *ngIf="campo.type !== 'textarea'"
+                [type]="campo.type"
+                class="form-control"
+                [(ngModel)]="respuestas[campo.name]"
+                [name]="campo.name"
+                placeholder="Ingrese {{ campo.label.toLowerCase() }}"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Diagnóstico (CIE10)</label>
+              <select
+                class="form-control"
+                [(ngModel)]="diagnostico"
+                name="diagnostico"
+              >
+                <option value="">Seleccione un diagnóstico</option>
+                <option
+                  *ngFor="let diag of catalogosCIE10"
+                  [value]="diag.codigo"
+                >
+                  {{ diag.codigo }} - {{ diag.descripcion }}
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Condición del Paciente</label>
+              <select
+                class="form-control"
+                [(ngModel)]="condicion"
+                name="condicion"
+              >
+                <option value="normal">No presenta psicopatología</option>
+                <option value="seguimiento">Seguimiento</option>
+                <option value="transferencia">Transferencia</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="guardarEvaluacion()"
+          >
+            <i class="fas fa-save"></i> Guardar Evaluación
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="generarPDF()"
+          >
+            <i class="fas fa-file-pdf"></i> Generar PDF
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="!pacienteSeleccionado && searchTerm">
+    <div class="card-body">
+      <div class="empty-state">
+        <div class="empty-icon">
+          <i class="fas fa-user-times"></i>
+        </div>
+        <h4>Paciente no encontrado</h4>
+        <p>No se encontró ningún paciente con los criterios de búsqueda</p>
+      </div>
+    </div>
+  </div>
+</div>

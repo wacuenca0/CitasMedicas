@@ -1,0 +1,102 @@
+<!-- dashboard.component.html -->
+<div class="dashboard-container">
+<div class="welcome-section">
+  <h2>Bienvenido, {{user?.nombre}}</h2>
+  <p>Panel principal del Sistema de Historial Psicológico Militar</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon" style="background-color: #3498db;">
+      <i class="fas fa-book"></i>
+    </div>
+    <div class="stat-info">
+      <h3>{{stats.cursosActivos}}</h3>
+      <p>Cursos Activos</p>
+    </div>
+  </div>
+  
+  <div class="stat-card">
+    <div class="stat-icon" style="background-color: #2ecc71;">
+      <i class="fas fa-users"></i>
+    </div>
+    <div class="stat-info">
+      <h3>{{stats.pacientesPendientes}}</h3>
+      <p>Pacientes Pendientes</p>
+    </div>
+  </div>
+  
+  <div class="stat-card">
+    <div class="stat-icon" style="background-color: #e74c3c;">
+      <i class="fas fa-clipboard-list"></i>
+    </div>
+    <div class="stat-info">
+      <h3>{{stats.evaluacionesHoy}}</h3>
+      <p>Evaluaciones Hoy</p>
+    </div>
+  </div>
+  
+  <div class="stat-card">
+    <div class="stat-icon" style="background-color: #f39c12;">
+      <i class="fas fa-calendar-check"></i>
+    </div>
+    <div class="stat-info">
+      <h3>{{stats.seguimientosPendientes}}</h3>
+      <p>Seguimientos Pendientes</p>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-content">
+  <div class="quick-actions">
+    <h3>Acciones Rápidas</h3>
+    <div class="actions-grid">
+      <div class="action-card" (click)="navigateTo('cursos')">
+        <div class="action-icon">
+          <i class="fas fa-plus-circle"></i>
+        </div>
+        <h4>Crear Curso</h4>
+        <p>Gestionar cursos militares</p>
+      </div>
+      
+      <div class="action-card" (click)="navigateTo('evaluacion')">
+        <div class="action-icon">
+          <i class="fas fa-clipboard-check"></i>
+        </div>
+        <h4>Nueva Evaluación</h4>
+        <p>Realizar evaluación psicológica</p>
+      </div>
+      
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-search"></i>
+        </div>
+        <h4>Buscar Paciente</h4>
+        <p>Consultar historial médico</p>
+      </div>
+      
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h4>Reportes</h4>
+        <p>Generar reportes estadísticos</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="recent-activities">
+    <h3>Actividad Reciente</h3>
+    <div class="activity-list">
+      <div class="activity-item" *ngFor="let activity of recentActivities">
+        <div class="activity-dot"></div>
+        <div class="activity-content">
+          <h4>{{activity.action}}</h4>
+          <p>{{activity.patient || activity.details}}</p>
+          <span class="activity-time">{{activity.time}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
